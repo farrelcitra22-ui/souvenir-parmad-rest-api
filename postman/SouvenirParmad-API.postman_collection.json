@@ -1,0 +1,18 @@
+{
+  "info": {
+    "_postman_id": "8d6c1e4d-3f12-4b74-a2e0-souvenirparmad",
+    "name": "SouvenirParmad - REST API Pertemuan 12",
+    "description": "Pengujian endpoint CRUD produk Laravel Eloquent. Jalankan server Laravel pada http://127.0.0.1:8000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key":"base_url","value":"http://127.0.0.1:8000"},{"key":"product_id","value":"1"}],
+  "item": [
+    {"name":"GET - Daftar Produk","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"{{base_url}}/api/products"}},
+    {"name":"GET - Detail Produk","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"{{base_url}}/api/products/{{product_id}}"}},
+    {"name":"POST - Tambah Produk","event":[{"listen":"test","script":{"type":"text/javascript","exec":["if (pm.response.code === 201) {","  const body = pm.response.json();","  if (body.data && body.data.id) pm.collectionVariables.set('product_id', body.data.id);","}"]}}],"request":{"method":"POST","header":[{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Totebag Paramadina API\",\n  \"category\": \"Aksesoris\",\n  \"price\": 70000,\n  \"stock\": 20,\n  \"description\": \"Produk percobaan dari Postman\",\n  \"is_featured\": false\n}","options":{"raw":{"language":"json"}}},"url":"{{base_url}}/api/products"}},
+    {"name":"PUT - Ubah Produk","request":{"method":"PUT","header":[{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"price\": 75000,\n  \"stock\": 25\n}","options":{"raw":{"language":"json"}}},"url":"{{base_url}}/api/products/{{product_id}}"}},
+    {"name":"DELETE - Hapus Produk","request":{"method":"DELETE","header":[{"key":"Accept","value":"application/json"}],"url":"{{base_url}}/api/products/{{product_id}}"}},
+    {"name":"GET - API Cuaca Jakarta (Third Party)","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"{{base_url}}/api/cuaca"}},
+    {"name":"GET - API Provinsi Indonesia (Third Party)","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"https://emsifa.github.io/api-wilayah-indonesia/api/provinces.json"}}
+  ]
+}
